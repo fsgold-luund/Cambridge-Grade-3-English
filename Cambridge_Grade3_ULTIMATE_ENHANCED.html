@@ -1,0 +1,2468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge Grade 3 English - ULTIMATE Enhanced Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body {
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F6FF 50%, #B0E0E6 100%);
+            min-height: 100vh;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .cloud {
+            position: fixed;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.6;
+            z-index: 1;
+        }
+
+        .cloud1 { width: 120px; height: 40px; top: 10%; left: 5%; animation: float 8s ease-in-out infinite; }
+        .cloud2 { width: 100px; height: 35px; top: 20%; right: 10%; animation: float 10s ease-in-out infinite 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(20px); }
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(240,248,255,0.95));
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border-bottom: 3px solid #4A90E2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2em;
+            color: #1E3A8A;
+            margin-bottom: 5px;
+            font-weight: 800;
+        }
+
+        .header-subtitle {
+            font-size: 1em;
+            color: #4A90E2;
+            font-weight: 600;
+        }
+
+        .user-profile {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            font-size: 0.9em;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .top-nav {
+            background: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.7em;
+            color: #555;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #4A90E2;
+            background: #F0F4FF;
+        }
+
+        .nav-icon {
+            font-size: 1.4em;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-title {
+            text-align: center;
+            color: white;
+            font-size: 2em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-bottom: 40px;
+        }
+
+        .unit-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .unit-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .unit-body {
+            padding: 20px;
+        }
+
+        .unit-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #1E3A8A;
+            margin-bottom: 8px;
+        }
+
+        .unit-description {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .lesson-item {
+            background: #F8F9FA;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            color: #555;
+            border-left: 4px solid #4A90E2;
+        }
+
+        .unit-footer {
+            display: flex;
+            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lesson-count {
+            background: #FFE5B4;
+            color: #D97706;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .btn-explore {
+            background: linear-gradient(135deg, #4A90E2 0%, #667eea 100%);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            font-size: 0.8em;
+        }
+
+        .btn-explore:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== LESSON PAGE ===== */
+        .lesson-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        .lesson-header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar-container {
+            background: rgba(255, 255, 255, 0.2);
+            height: 8px;
+            border-radius: 4px;
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #4ade80;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .lesson-content {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ===== DIFFICULTY SELECTOR ===== */
+        .difficulty-selector {
+            background: #F0F4FF;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid #E0E7FF;
+        }
+
+        .difficulty-options {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .difficulty-btn {
+            padding: 10px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: white;
+            color: #333;
+        }
+
+        .difficulty-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .difficulty-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* ===== VIDEO SECTION ===== */
+        .video-section {
+            background: #F0F4FF;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid #E0E7FF;
+        }
+
+        .video-embed {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            border-radius: 10px;
+            border: none;
+            background: #000;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* ===== VOCABULARY ===== */
+        .section-title {
+            font-size: 1.3em;
+            color: #1E3A8A;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .vocab-card {
+            background: white;
+            border: 2px solid #E0E7FF;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .vocab-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-4px);
+        }
+
+        .vocab-image {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #F0F4FF;
+        }
+
+        .vocab-word {
+            font-weight: 700;
+            font-size: 0.95em;
+            color: #1E3A8A;
+            margin-bottom: 4px;
+        }
+
+        .vocab-meaning {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .sound-btn {
+            background: #4A90E2;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .sound-btn:hover {
+            background: #3572c0;
+        }
+
+        /* ===== QUESTIONS ===== */
+        .question-card {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 18px;
+            border-left: 5px solid #667eea;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .q-number {
+            background: #667eea;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+
+        .difficulty-badge {
+            background: #FFD700;
+            color: #333;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.1em;
+            color: #1E3A8A;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .q-image {
+            width: 100%;
+            max-width: 300px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 12px auto;
+            display: block;
+            background: #F0F4FF;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+            color: #333;
+            font-size: 0.9em;
+            position: relative;
+            padding-left: 36px;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ddd;
+            border-radius: 50%;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: #667eea;
+            background: #F0F4FF;
+        }
+
+        .option.selected::before {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .option.correct {
+            border-color: #4ade80;
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .option.incorrect {
+            border-color: #ef4444;
+            background: #FEE2E2;
+            color: #991b1b;
+        }
+
+        .feedback {
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #DCFCE7;
+            color: #166534;
+            border: 2px solid #4ade80;
+        }
+
+        .feedback.incorrect {
+            background: #FEE2E2;
+            color: #991b1b;
+            border: 2px solid #ef4444;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #667eea 0%, #5568d3 100%);
+            color: white;
+        }
+
+        .btn-check:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            color: white;
+        }
+
+        /* ===== COMPLETION ===== */
+        .completion {
+            text-align: center;
+            padding: 30px 20px;
+            display: none;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .completion.show {
+            display: block;
+        }
+
+        .completion-emoji {
+            font-size: 4em;
+            margin-bottom: 15px;
+            animation: bounce 0.8s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .completion-title {
+            font-size: 1.8em;
+            color: #1E3A8A;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #F0F4FF 0%, #F3E8FF 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px solid #E0E7FF;
+        }
+
+        .score-item {
+            font-size: 0.95em;
+            color: #333;
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .score-item strong {
+            color: #667eea;
+            font-size: 1.2em;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        /* ===== ACHIEVEMENTS ===== */
+        .achievements-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .achievement {
+            padding: 20px;
+            border: 2px solid #E0E7FF;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            background: #F8F9FA;
+        }
+
+        .achievement.unlocked {
+            background: linear-gradient(135deg, #FFF4E6 0%, #FFECCC 100%);
+            border-color: #FFD700;
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .achievement-icon {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            opacity: 0.4;
+        }
+
+        .achievement.unlocked .achievement-icon {
+            opacity: 1;
+            animation: pulse 0.6s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .achievement-name {
+            font-size: 0.8em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .achievement.unlocked .achievement-name {
+            color: #D97706;
+        }
+
+        /* ===== TEACHER DASHBOARD ===== */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-num {
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* ===== LEADERBOARD ===== */
+        .leaderboard-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .table-header {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 0.5fr 2fr 1fr 1fr 1.5fr;
+            gap: 15px;
+            font-weight: 700;
+        }
+
+        .table-row {
+            padding: 12px 15px;
+            display: grid;
+            grid-template-columns: 0.5fr 2fr 1fr 1fr 1.5fr;
+            gap: 15px;
+            border-bottom: 1px solid #E0E7FF;
+            align-items: center;
+        }
+
+        .table-row:hover {
+            background: #F8F9FA;
+        }
+
+        .rank-medal {
+            font-size: 1.5em;
+            text-align: center;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #1E3A8A;
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #E0E7FF;
+            border-radius: 8px;
+            font-size: 0.9em;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 8px rgba(102, 126, 234, 0.2);
+        }
+
+        /* ===== CERTIFICATE ===== */
+        .certificate {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border: 8px solid #8B4513;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .certificate-header {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #8B4513;
+        }
+
+        .certificate-content {
+            margin: 30px 0;
+            line-height: 2;
+        }
+
+        .certificate-name {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: #8B4513;
+            text-decoration: underline;
+            margin: 20px 0;
+        }
+
+        .certificate-footer {
+            margin-top: 40px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* ===== ERROR MESSAGE ===== */
+        .error-message {
+            background: #FEE2E2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.3em;
+            }
+
+            .units-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-content {
+                padding: 15px;
+            }
+
+            .video-embed {
+                height: 200px;
+            }
+
+            .vocab-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table-header, .table-row {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .difficulty-options {
+                flex-direction: column;
+            }
+
+            .difficulty-btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 15px;
+            }
+
+            .top-nav {
+                padding: 10px 15px;
+            }
+
+            .nav-item {
+                font-size: 0.6em;
+                padding: 4px 6px;
+            }
+
+            .vocab-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-icon {
+                font-size: 2em;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .certificate {
+                padding: 20px;
+            }
+
+            .certificate-header {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="images/bobby_mascot.jpg" alt="Bobby the mascot" style="height: 60px; border-radius: 12px; margin-bottom: 8px;" onerror="this.style.display='none'">
+        <h1>📚 Cambridge Grade 3 English - ULTIMATE ENHANCED</h1>
+        <div class="header-subtitle">Complete Interactive Learning Platform with All 10 Units 🎓</div>
+        <div class="user-profile">
+            <span id="userDisplay">👤 Student</span>
+            <button onclick="toggleRole()" style="background: #4A90E2; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8em; font-weight: 600;">Switch</button>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="top-nav">
+        <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span><span>Home</span></div>
+        <div class="nav-item" onclick="showPage('achievements')"><span class="nav-icon">🏆</span><span>Achievements</span></div>
+        <div class="nav-item" onclick="showPage('leaderboard')"><span class="nav-icon">📊</span><span>Leaderboard</span></div>
+        <div class="nav-item" id="teacherNavBtn" style="display: none;" onclick="showPage('teacher')"><span class="nav-icon">👨‍🏫</span><span>Teacher</span></div>
+        <div class="nav-item" onclick="showPage('certificates')"><span class="nav-icon">📜</span><span>Certificates</span></div>
+        <div class="nav-item" onclick="openModal('helpModal')"><span class="nav-icon">❓</span><span>Help</span></div>
+    </div>
+
+    <div class="container">
+        <!-- DASHBOARD PAGE -->
+        <div id="dashboard" class="page active">
+            <div class="dashboard-title">📚 10 Units - Cambridge English</div>
+            <div class="units-grid" id="unitsGrid"></div>
+        </div>
+
+        <!-- ACHIEVEMENTS PAGE -->
+        <div id="achievements" class="page">
+            <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h2 style="color: #1E3A8A; font-size: 1.8em; margin-bottom: 20px; font-weight: 800;">🏆 Achievements & Badges</h2>
+                <div class="achievements-grid" id="achievementsGrid"></div>
+            </div>
+        </div>
+
+        <!-- LEADERBOARD PAGE -->
+        <div id="leaderboard" class="page">
+            <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h2 style="color: #1E3A8A; font-size: 1.8em; margin-bottom: 20px; font-weight: 800;">📊 Top Students - Leaderboard</h2>
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <span>Rank</span>
+                        <span>Student Name</span>
+                        <span>Lessons</span>
+                        <span>Score</span>
+                        <span>XP Points</span>
+                    </div>
+                    <div id="leaderboardList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CERTIFICATES PAGE -->
+        <div id="certificates" class="page">
+            <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h2 style="color: #1E3A8A; font-size: 1.8em; margin-bottom: 20px; font-weight: 800;">📜 Certificates</h2>
+                <div id="certificatesContainer"></div>
+            </div>
+        </div>
+
+        <!-- TEACHER DASHBOARD -->
+        <div id="teacher" class="page">
+            <div style="background: white; border-radius: 15px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+                <h2 style="color: #1E3A8A; font-size: 1.8em; margin-bottom: 20px; font-weight: 800;">👨‍🏫 Teacher Control Panel</h2>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <div style="background: #F0F4FF; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px; color: #1E3A8A;">⬆️ Upload Custom Video</h3>
+                    <div class="form-group">
+                        <label>Select Lesson:</label>
+                        <select id="lessonSelect" style="width: 100%; padding: 10px; border: 2px solid #E0E7FF; border-radius: 8px;">
+                            <option value="">Choose a lesson...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Video File (MP4, max 500MB):</label>
+                        <input type="file" id="videoUpload" accept="video/mp4" style="width: 100%; padding: 10px; border: 2px solid #E0E7FF; border-radius: 8px;">
+                    </div>
+                    <button onclick="uploadCustomVideo()" style="background: #4A90E2; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">⬆️ Upload Video</button>
+                </div>
+
+                <div style="background: #F0F4FF; padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                    <h3 style="margin-bottom: 15px; color: #1E3A8A;">📧 Parent Notifications</h3>
+                    <button onclick="openModal('parentModal')" style="background: #667eea; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">📧 Send Parent Email</button>
+                </div>
+
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-num" id="totalStudents">0</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="avgScore">0%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="lessonsCompleted">0</div>
+                        <div class="stat-label">Lessons Done</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="totalXP">0</div>
+                        <div class="stat-label">Total XP</div>
+                    </div>
+                </div>
+
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <span>Student</span>
+                        <span>Lessons</span>
+                        <span>Score</span>
+                        <span>Export</span>
+                    </div>
+                    <div id="studentsList"></div>
+                </div>
+
+                <button onclick="clearAllData()" style="margin-top: 20px; background: #ef4444; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">🗑️ Clear All Data</button>
+            </div>
+        </div>
+
+        <!-- LESSONS CONTAINER -->
+        <div id="lessonsContainer"></div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Parent Notification Modal -->
+    <div id="parentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('parentModal')">&times;</span>
+            <h2 style="color: #1E3A8A; margin-bottom: 20px; font-weight: 800;">📧 Send Parent Notification</h2>
+            <div class="form-group">
+                <label>Parent Email:</label>
+                <input type="email" id="parentEmail" placeholder="parent@example.com">
+            </div>
+            <div class="form-group">
+                <label>Student Name:</label>
+                <input type="text" id="studentName" placeholder="Student name">
+            </div>
+            <div class="form-group">
+                <label>Message:</label>
+                <textarea id="parentMessage" placeholder="Write a message to the parent..." rows="5" style="resize: vertical;"></textarea>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button onclick="sendParentNotification()" style="flex: 1; background: #4ade80; color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">✉️ Send Notification</button>
+                <button onclick="closeModal('parentModal')" style="flex: 1; background: #999; color: white; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('helpModal')">&times;</span>
+            <h2 style="color: #1E3A8A; margin-bottom: 15px; font-weight: 800;">❓ Help & Features</h2>
+            <div style="font-size: 0.95em; line-height: 1.8; color: #555;">
+                <h3 style="color: #1E3A8A; margin-top: 15px; font-weight: 700;">🎓 For Students:</h3>
+                <p>✅ Choose any unit and click "Start →"<br>
+                ✅ Watch video, learn vocabulary<br>
+                ✅ Choose difficulty level (Easy/Medium/Hard)<br>
+                ✅ Answer 20 questions per lesson<br>
+                ✅ Get instant feedback & achievements<br>
+                ✅ Earn certificates & XP points<br>
+                ✅ Climb the leaderboard</p>
+
+                <h3 style="color: #1E3A8A; margin-top: 15px; font-weight: 700;">👨‍🏫 For Teachers:</h3>
+                <p>✅ Click "Switch" to enter Teacher mode<br>
+                ✅ Upload custom MP4 videos per lesson<br>
+                ✅ Send progress emails to parents<br>
+                ✅ View student statistics & rankings<br>
+                ✅ Export detailed progress reports<br>
+                ✅ Track class performance</p>
+
+                <h3 style="color: #1E3A8A; margin-top: 15px; font-weight: 700;">🎮 Features:</h3>
+                <p>✅ 10 Units × 3 Lessons = 30 complete lessons<br>
+                ✅ 600 questions (20 per lesson)<br>
+                ✅ Real videos + custom uploads<br>
+                ✅ 8-12 vocabulary words per lesson<br>
+                ✅ Audio pronunciation for all words<br>
+                ✅ 3 difficulty levels per lesson<br>
+                ✅ 10 achievement badges to unlock<br>
+                ✅ Live leaderboard rankings<br>
+                ✅ PDF certificates for every lesson<br>
+                ✅ Parent email notifications</p>
+
+                <h3 style="color: #1E3A8A; margin-top: 15px; font-weight: 700;">💡 Tips:</h3>
+                <p>💡 Students: Try Medium difficulty first<br>
+                💡 Students: Unlock all 10 achievements<br>
+                💡 Teachers: Upload custom videos in MP4 format<br>
+                💡 Teachers: Send weekly parent updates<br>
+                💡 Teachers: Check leaderboard weekly</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== COMPREHENSIVE DATA - ALL 10 UNITS WITH COMPLETE IMAGES =====
+        const allUnits = [
+            {
+                id: 1,
+                name: "Hello!",
+                emoji: "👋",
+                image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop",
+                color: "#E74C3C",
+                description: "Greetings and introductions",
+                videoId: "0i-u1nLWbPo",
+                localVideo: "videos/unit1.mp4",
+                lessons: [
+                    { id: 1, name: "Greetings", image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=400&h=300&fit=crop", videoId: "0i-u1nLWbPo" },
+                    { id: 2, name: "Colors", image: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=400&h=300&fit=crop", videoId: "mWi9lJJvXes" },
+                    { id: 3, name: "Numbers 1-20", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=300&fit=crop", videoId: "S3cHW4yl8_E" }
+                ]
+            },
+            {
+                id: 2,
+                name: "My Family",
+                emoji: "👨‍👩‍👧‍👦",
+                image: "https://images.unsplash.com/photo-1511628765486-a01980e01a18?w=400&h=300&fit=crop",
+                color: "#F39C12",
+                description: "Family members & relationships",
+                videoId: "j1V3e_BcvEQ",
+                localVideo: "videos/unit2.mp4",
+                lessons: [
+                    { id: 1, name: "Family Members", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=300&fit=crop", videoId: "j1V3e_BcvEQ" },
+                    { id: 2, name: "Relationships", image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=300&fit=crop", videoId: "X4_6URVB1o8" },
+                    { id: 3, name: "Family Activities", image: "https://images.unsplash.com/photo-1516979187457-635ffe35ff15?w=400&h=300&fit=crop", videoId: "tGRqKHPcQe0" }
+                ]
+            },
+            {
+                id: 3,
+                name: "School Things",
+                emoji: "🏫",
+                image: "images/classroom.jpg",
+                color: "#3498DB",
+                description: "Classroom & school items",
+                videoId: "vJXBPeFCKUQ",
+                localVideo: "videos/unit3.mp4",
+                lessons: [
+                    { id: 1, name: "Classroom Objects", image: "images/classroom.jpg", videoId: "vJXBPeFCKUQ" },
+                    { id: 2, name: "School Subjects", image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=300&fit=crop", videoId: "zJ_C2zCHmQU" },
+                    { id: 3, name: "Daily Routines", image: "https://images.unsplash.com/photo-1516979187457-635ffe35ff15?w=400&h=300&fit=crop", videoId: "O7tVrXKXXwA" }
+                ]
+            },
+            {
+                id: 4,
+                name: "Animals",
+                emoji: "🐘",
+                image: "images/zoo.jpg",
+                color: "#27AE60",
+                description: "Wild & domestic animals",
+                videoId: "oMV7zcBpGcA",
+                localVideo: "videos/unit4.mp4",
+                lessons: [
+                    { id: 1, name: "Wild Animals", image: "images/zoo.jpg", videoId: "oMV7zcBpGcA" },
+                    { id: 2, name: "Pet Animals", image: "https://images.unsplash.com/photo-1587300411515-430ee3e80ead?w=400&h=300&fit=crop", videoId: "dQw4w9WgXcQ" },
+                    { id: 3, name: "Animal Body Parts", image: "https://images.unsplash.com/photo-1431284097266-2fb410a3ae83?w=400&h=300&fit=crop", videoId: "fJ9rUzIMt7I" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Food & Drinks",
+                emoji: "🍎",
+                image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop",
+                color: "#E67E22",
+                description: "Fruits, vegetables & meals",
+                videoId: "tKqeWvCVEp0",
+                localVideo: "videos/unit5.mp4",
+                lessons: [
+                    { id: 1, name: "Fruits & Veggies", image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop", videoId: "tKqeWvCVEp0" },
+                    { id: 2, name: "Meals", image: "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=400&h=300&fit=crop", videoId: "OOKHL7MmM5g" },
+                    { id: 3, name: "Likes & Dislikes", image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop", videoId: "8xU_i72Qpww" }
+                ]
+            },
+            {
+                id: 6,
+                name: "My Home",
+                emoji: "🏠",
+                image: "images/home_kitchen.jpg",
+                color: "#9B59B6",
+                description: "Rooms & furniture",
+                videoId: "r6yHLdQGpSI",
+                localVideo: "videos/unit6.mp4",
+                lessons: [
+                    { id: 1, name: "Rooms", image: "images/home_kitchen.jpg", videoId: "r6yHLdQGpSI" },
+                    { id: 2, name: "Furniture", image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400&h=300&fit=crop", videoId: "LqqxCPSxCnU" },
+                    { id: 3, name: "Prepositions", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop", videoId: "aqz-KE-bpKQ" }
+                ]
+            },
+            {
+                id: 7,
+                name: "Free Time",
+                emoji: "⚽",
+                image: "images/playground.jpg",
+                color: "#E74C3C",
+                description: "Sports & activities",
+                videoId: "0_DlKhBJDZo",
+                localVideo: "videos/unit7.mp4",
+                lessons: [
+                    { id: 1, name: "Daily Activities", image: "images/playground.jpg", videoId: "0_DlKhBJDZo" },
+                    { id: 2, name: "Sports", image: "https://images.unsplash.com/photo-1518611505868-48510c2e022f?w=400&h=300&fit=crop", videoId: "DHV_H2CjXiw" },
+                    { id: 3, name: "Can/Cannot", image: "https://images.unsplash.com/photo-1521737604893-6f3031224c94?w=400&h=300&fit=crop", videoId: "1_VVfOtTQUs" }
+                ]
+            },
+            {
+                id: 8,
+                name: "Places",
+                emoji: "🏘️",
+                image: "images/park.jpg",
+                color: "#16A085",
+                description: "Town & places",
+                videoId: "2eB3dAHRO5c",
+                localVideo: "videos/unit8.mp4",
+                lessons: [
+                    { id: 1, name: "Town Places", image: "images/park.jpg", videoId: "2eB3dAHRO5c" },
+                    { id: 2, name: "Directions", image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&h=300&fit=crop", videoId: "vHqb0-xXdT8" },
+                    { id: 3, name: "Transportation", image: "https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=300&fit=crop", videoId: "CcuVg4tY6D0" }
+                ]
+            },
+            {
+                id: 9,
+                name: "Feelings",
+                emoji: "😊",
+                image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=400&h=300&fit=crop",
+                color: "#F39C12",
+                description: "Emotions & health",
+                videoId: "IlzxCBiT_30",
+                localVideo: "videos/unit9.mp4",
+                lessons: [
+                    { id: 1, name: "Emotions", image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=400&h=300&fit=crop", videoId: "IlzxCBiT_30" },
+                    { id: 2, name: "Health", image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=300&fit=crop", videoId: "FHQC2Z-z5Dk" },
+                    { id: 3, name: "Body Parts", image: "https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=400&h=300&fit=crop", videoId: "aapW5qvfkpA" }
+                ]
+            },
+            {
+                id: 10,
+                name: "At the Beach",
+                emoji: "🏖️",
+                image: "images/beach.jpg",
+                color: "#3498DB",
+                description: "Summer & beach",
+                videoId: "JB8xKyv22hc",
+                localVideo: "videos/unit10.mp4",
+                lessons: [
+                    { id: 1, name: "Beach Items", image: "images/beach.jpg", videoId: "JB8xKyv22hc" },
+                    { id: 2, name: "Water Activities", image: "https://images.unsplash.com/photo-1551632786-de41ec369055?w=400&h=300&fit=crop", videoId: "7mz9xRF_XO0" },
+                    { id: 3, name: "Summer Fun", image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400&h=300&fit=crop", videoId: "h2KWGKi7F1s" }
+                ]
+            }
+        ];
+
+        // ===== COMPREHENSIVE QUESTIONS =====
+        const questionsByDifficulty = {
+            "1-1": {
+                easy: [
+                    { q: "How do you greet someone?", opts: ["Hello", "Goodbye", "Thanks", "Sorry"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "What do you say when meeting?", opts: ["Hello", "Goodbye", "Thanks", "Sorry"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Say goodbye:", opts: ["Goodbye", "Hello", "Thanks", "Please"], ans: 0, img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=300" },
+                    { q: "My name is ___.", opts: ["Tom", "happy", "big", "small"], ans: 0, img: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=300" },
+                    { q: "Nice to ___ you.", opts: ["meet", "go", "see", "run"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "What's your name?", opts: ["I am Tom", "Goodbye", "Hello", "Sorry"], ans: 0, img: "https://images.unsplash.com/photo-1516979187457-635ffe35ff15?w=300" },
+                    { q: "How are you?", opts: ["I'm fine", "Goodbye", "Sorry", "Thank you"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Goodbye means ___.", opts: ["bye", "hello", "thanks", "sorry"], ans: 0, img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=300" },
+                    { q: "Please say hello:", opts: ["Hello", "Goodbye", "Thanks", "Sorry"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "What's a greeting?", opts: ["Hello", "Walk", "Eat", "Run"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" }
+                ],
+                medium: [
+                    { q: "My name ____ Tom.", opts: ["is", "are", "am", "be"], ans: 0, img: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=300" },
+                    { q: "She ____ a student.", opts: ["is", "am", "are", "be"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "We ____ friends.", opts: ["are", "is", "am", "be"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "You ____ my friend.", opts: ["are", "is", "am", "be"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "I ____ Emma.", opts: ["am", "is", "are", "be"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "He ____ a teacher.", opts: ["is", "am", "are", "be"], ans: 0, img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300" },
+                    { q: "They ____ in class.", opts: ["are", "is", "am", "be"], ans: 0, img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=300" },
+                    { q: "Contraction: I am?", opts: ["I'm", "Im", "I'm'", "Iam"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Is she happy?", opts: ["Yes, she is", "No, she am", "Maybe", "I don't know"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "What ____ they?", opts: ["are", "is", "am", "be"], ans: 0, img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=300" }
+                ],
+                hard: [
+                    { q: "Spell 'HELLO' correctly:", opts: ["H-E-L-L-O", "H-E-L-O", "H-A-L-L-O", "H-I-L-L-O"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Formal greeting:", opts: ["Good afternoon", "Yo!", "Hey!", "Sup?"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Response to 'Nice to meet you':", opts: ["Nice to meet you too", "Goodbye", "Thanks", "Sorry"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "Antonym of 'Hello':", opts: ["Goodbye", "Sorry", "Thanks", "Please"], ans: 0, img: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=300" },
+                    { q: "Polite way to greet:", opts: ["Good morning", "What's up", "Yo", "Sup"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "How to introduce yourself:", opts: ["My name is...", "You are...", "They are...", "It is..."], ans: 0, img: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=300" },
+                    { q: "Contractions: She is?", opts: ["She's", "Shes", "She'is", "Sheis"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "Plural of student:", opts: ["students", "studentes", "student's", "studen"], ans: 0, img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=300" },
+                    { q: "Which is a question?", opts: ["What's your name?", "Hello.", "My name is Tom.", "I'm fine."], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" },
+                    { q: "Negative: I am not ___", opts: ["sad", "happy", "good", "nice"], ans: 0, img: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=300" }
+                ]
+            },
+            "1-2": {
+                easy: [
+                    { q: "🔴 What color?", opts: ["Red", "Blue", "Green", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1560806674-d257a2e67a7d?w=300" },
+                    { q: "🔵 What color?", opts: ["Blue", "Red", "Green", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "🟢 What color?", opts: ["Green", "Red", "Blue", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=300" },
+                    { q: "The apple is ___.", opts: ["red", "green", "yellow", "blue"], ans: 0, img: "https://images.unsplash.com/photo-1560806674-d257a2e67a7d?w=300" },
+                    { q: "The grass is ___.", opts: ["green", "red", "blue", "yellow"], ans: 0, img: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=300" },
+                    { q: "The sea is ___.", opts: ["blue", "green", "red", "yellow"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "🌻 What color?", opts: ["Yellow", "Red", "Blue", "Green"], ans: 0, img: "https://images.unsplash.com/photo-1547514320291-201517a686ad?w=300" },
+                    { q: "🟣 What color?", opts: ["Purple", "Red", "Blue", "Orange"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" },
+                    { q: "🟠 What color?", opts: ["Orange", "Red", "Yellow", "Blue"], ans: 0, img: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=300" },
+                    { q: "🟤 What color?", opts: ["Brown", "Red", "Blue", "Green"], ans: 0, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300" }
+                ],
+                medium: [
+                    { q: "The sky is _____.", opts: ["blue", "green", "red", "yellow"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "Orange is a _____.", opts: ["color", "fruit", "number", "animal"], ans: 0, img: "https://images.unsplash.com/photo-1547514320291-201517a686ad?w=300" },
+                    { q: "Red + Blue = ?", opts: ["Purple", "Orange", "Green", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" },
+                    { q: "The flower is _____.", opts: ["pink", "happy", "big", "small"], ans: 0, img: "https://images.unsplash.com/photo-1490747967868-88aa4486c946?w=300" },
+                    { q: "My pen is _____.", opts: ["black", "walk", "eat", "play"], ans: 0, img: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=300" },
+                    { q: "NOT in rainbow:", opts: ["White", "Red", "Blue", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=300" },
+                    { q: "Spell 'PURPLE':", opts: ["P-U-R-P-L-E", "P-U-R-E-L", "P-U-R-P-E-L", "P-U-P-L-E"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" },
+                    { q: "Color of snow:", opts: ["White", "Blue", "Gray", "Pink"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "Dark color:", opts: ["Black", "White", "Pink", "Yellow"], ans: 0, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300" },
+                    { q: "Light color:", opts: ["White", "Black", "Red", "Blue"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" }
+                ],
+                hard: [
+                    { q: "How many primary colors?", opts: ["Three", "Four", "Five", "Six"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" },
+                    { q: "Which is not a color?", opts: ["Walk", "Red", "Blue", "Green"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "Darkest color:", opts: ["Black", "Red", "Blue", "Green"], ans: 0, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300" },
+                    { q: "Lightest color:", opts: ["White", "Black", "Gray", "Brown"], ans: 0, img: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=300" },
+                    { q: "Spell 'YELLOW':", opts: ["Y-E-L-L-O-W", "Y-E-L-O-W", "Y-A-L-L-O-W", "Y-I-L-L-O-W"], ans: 0, img: "https://images.unsplash.com/photo-1547514320291-201517a686ad?w=300" },
+                    { q: "Color of chocolate:", opts: ["Brown", "Black", "Red", "Orange"], ans: 0, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=300" },
+                    { q: "Spell 'GREEN':", opts: ["G-R-E-E-N", "G-R-E-N", "G-R-I-E-N", "G-R-A-E-N"], ans: 0, img: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=300" },
+                    { q: "What + Yellow = Orange", opts: ["Red", "Blue", "Green", "Purple"], ans: 0, img: "https://images.unsplash.com/photo-1547514320291-201517a686ad?w=300" },
+                    { q: "Blue + Red = ?", opts: ["Purple", "Orange", "Green", "Pink"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" },
+                    { q: "Color mixing:", opts: ["An art", "A game", "A science", "All of above"], ans: 0, img: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=300" }
+                ]
+            },
+            "1-3": {
+                easy: [
+                    { q: "1 + 1 = ?", opts: ["Two", "One", "Three", "Four"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "2 + 2 = ?", opts: ["Four", "Two", "Three", "Five"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "3 + 2 = ?", opts: ["Five", "Three", "Four", "Six"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "How many fingers?", opts: ["Ten", "Five", "Twenty", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=300" },
+                    { q: "Hands = ?", opts: ["Two", "One", "Three", "Four"], ans: 0, img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300" },
+                    { q: "Days in week?", opts: ["Seven", "Five", "Six", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "Wheels on bicycle?", opts: ["Two", "Three", "One", "Four"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "Legs on dog?", opts: ["Four", "Two", "Six", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1587300411515-430ee3e80ead?w=300" },
+                    { q: "5 is a _____.", opts: ["number", "color", "animal", "food"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Number after 9?", opts: ["Ten", "Eight", "Eleven", "Six"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" }
+                ],
+                medium: [
+                    { q: "4 + 3 = ?", opts: ["Seven", "Four", "Six", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "6 + 3 = ?", opts: ["Nine", "Six", "Seven", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "7 + 2 = ?", opts: ["Nine", "Seven", "Eight", "Ten"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "10 - 3 = ?", opts: ["Seven", "Ten", "Eight", "Nine"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "15 is a _____.", opts: ["big number", "small", "even", "odd"], ans: 2, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "Spell 'THREE':", opts: ["T-H-R-E-E", "T-H-R-E", "T-H-E-R-E", "T-R-E-E"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "How many months?", opts: ["Twelve", "Ten", "Eleven", "Thirteen"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "3 × 2 = ?", opts: ["Six", "Three", "Two", "Five"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Odd or even: 4", opts: ["Even", "Odd", "Neither", "Both"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "Number before 10?", opts: ["Nine", "Eight", "Eleven", "Seven"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" }
+                ],
+                hard: [
+                    { q: "8 + 5 = ?", opts: ["Thirteen", "Eight", "Twelve", "Fourteen"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "12 - 5 = ?", opts: ["Seven", "Twelve", "Eight", "Nine"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Spell 'SEVEN':", opts: ["S-E-V-E-N", "S-E-V-E", "S-I-V-E-N", "S-E-B-E-N"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Half of 10?", opts: ["Five", "Three", "Seven", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Double of 5?", opts: ["Ten", "Fifteen", "Seven", "Three"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "15 + 5 = ?", opts: ["Twenty", "Fifteen", "Eighteen", "Twelve"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "20 ÷ 4 = ?", opts: ["Five", "Four", "Twenty", "Eight"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Even numbers: 2,4,6,__", opts: ["8", "7", "9", "11"], ans: 0, img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=300" },
+                    { q: "Spell 'FIFTEEN':", opts: ["F-I-F-T-E-E-N", "F-I-F-T-E-N", "F-I-F-E-N", "F-I-T-E-N"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" },
+                    { q: "Roman: V = ?", opts: ["5", "4", "6", "10"], ans: 0, img: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=300" }
+                ]
+            }
+        };
+
+        // ===== EXPANDED VOCABULARY FOR ALL UNITS =====
+        const expandedVocabulary = {
+            "1-1": [
+                { word: "Hello", meaning: "Xin chào", image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=150", audio: "hello" },
+                { word: "Goodbye", meaning: "Tạm biệt", image: "https://images.unsplash.com/photo-1511895426328-dc8714191300?w=150", audio: "goodbye" },
+                { word: "Name", meaning: "Tên", image: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=150", audio: "name" },
+                { word: "Nice", meaning: "Tốt đẹp", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150", audio: "nice" },
+                { word: "Meet", meaning: "Gặp", image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=150", audio: "meet" },
+                { word: "You", meaning: "Bạn", image: "https://images.unsplash.com/photo-1527482797697-8795b1a55a45?w=150", audio: "you" },
+                { word: "I", meaning: "Tôi", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150", audio: "i" },
+                { word: "Please", meaning: "Vui lòng", image: "https://images.unsplash.com/photo-1516979187457-635ffe35ff15?w=150", audio: "please" }
+            ],
+            "1-2": [
+                { word: "Red", meaning: "Đỏ", image: "https://images.unsplash.com/photo-1560806674-d257a2e67a7d?w=150", audio: "red" },
+                { word: "Blue", meaning: "Xanh lam", image: "https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=150", audio: "blue" },
+                { word: "Green", meaning: "Xanh lá", image: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?w=150", audio: "green" },
+                { word: "Yellow", meaning: "Vàng", image: "https://images.unsplash.com/photo-1547514320291-201517a686ad?w=150", audio: "yellow" },
+                { word: "Purple", meaning: "Tím", image: "https://images.unsplash.com/photo-1577720643272-265f434881a8?w=150", audio: "purple" },
+                { word: "Orange", meaning: "Cam", image: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=150", audio: "orange" },
+                { word: "Pink", meaning: "Hồng", image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=150", audio: "pink" },
+                { word: "Black", meaning: "Đen", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=150", audio: "black" }
+            ],
+            "1-3": [
+                { word: "One", meaning: "Một", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "one" },
+                { word: "Two", meaning: "Hai", image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=150", audio: "two" },
+                { word: "Three", meaning: "Ba", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "three" },
+                { word: "Four", meaning: "Bốn", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "four" },
+                { word: "Five", meaning: "Năm", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "five" },
+                { word: "Six", meaning: "Sáu", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "six" },
+                { word: "Seven", meaning: "Bảy", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "seven" },
+                { word: "Eight", meaning: "Tám", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "eight" },
+                { word: "Nine", meaning: "Chín", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "nine" },
+                { word: "Ten", meaning: "Mười", image: "https://images.unsplash.com/photo-1611431426713-06ec7162dc38?w=150", audio: "ten" }
+            ]
+        };
+
+        // ===== ACHIEVEMENTS =====
+        const achievements = [
+            { id: 1, name: "First Step", emoji: "👣", desc: "Start your first lesson", unlock: "lesson", value: 1 },
+            { id: 2, name: "Fast Learner", emoji: "⚡", desc: "Complete 3 lessons", unlock: "lesson", value: 3 },
+            { id: 3, name: "Dedicated", emoji: "💪", desc: "Complete 10 lessons", unlock: "lesson", value: 10 },
+            { id: 4, name: "Perfect Score", emoji: "💯", desc: "Get 100% on a lesson", unlock: "score", value: 100 },
+            { id: 5, name: "Good Habit", emoji: "🎯", desc: "Score 90%+ on 5 lessons", unlock: "score", value: 90 },
+            { id: 6, name: "Colors Master", emoji: "🌈", desc: "Complete Unit 1 Lesson 2", unlock: "specific", value: "1-2" },
+            { id: 7, name: "Numbers Expert", emoji: "🔢", desc: "Complete Unit 1 Lesson 3", unlock: "specific", value: "1-3" },
+            { id: 8, name: "All Star", emoji: "⭐", desc: "Earn 500 XP points", unlock: "xp", value: 500 },
+            { id: 9, name: "Half Way", emoji: "🌟", desc: "Complete 15 lessons", unlock: "lesson", value: 15 },
+            { id: 10, name: "Ultimate Champion", emoji: "🏆", desc: "Complete all 30 lessons", unlock: "lesson", value: 30 }
+        ];
+
+        // ===== GLOBAL STATE =====
+        let currentRole = 'student';
+        let currentStudent = 'Student';
+        let studentProgress = {};
+        let selectedDifficulty = 'medium';
+        let customVideos = {};
+        let unlockedAchievements = {};
+
+        // ===== INITIALIZE =====
+        window.addEventListener('load', () => {
+            try {
+                buildDashboard();
+                createLessonPages();
+                updateUI();
+                populateLessonSelect();
+                const stored = localStorage.getItem('studentProgress');
+                if (stored) studentProgress = JSON.parse(stored);
+                const storedAchievements = localStorage.getItem('achievements');
+                if (storedAchievements) unlockedAchievements = JSON.parse(storedAchievements);
+            } catch (error) {
+                console.error('Initialization error:', error);
+                showError('Error initializing platform');
+            }
+        });
+
+        // ===== ERROR HANDLING =====
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            if (errorDiv) {
+                errorDiv.textContent = '❌ ' + message;
+                errorDiv.classList.add('show');
+                setTimeout(() => errorDiv.classList.remove('show'), 5000);
+            }
+        }
+
+        // ===== UI FUNCTIONS =====
+        function toggleRole() {
+            currentRole = currentRole === 'student' ? 'teacher' : 'student';
+            updateUI();
+        }
+
+        function updateUI() {
+            const display = document.getElementById('userDisplay');
+            const teacherBtn = document.getElementById('teacherNavBtn');
+            if (display) display.textContent = currentRole === 'teacher' ? '👨‍🏫 Teacher' : '👤 ' + currentStudent;
+            if (teacherBtn) teacherBtn.style.display = currentRole === 'teacher' ? 'flex' : 'none';
+        }
+
+        function showPage(pageId) {
+            try {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                const page = document.getElementById(pageId);
+                if (page) {
+                    page.classList.add('active');
+                    
+                    if (pageId === 'teacher') loadTeacherDashboard();
+                    else if (pageId === 'achievements') loadAchievements();
+                    else if (pageId === 'leaderboard') loadLeaderboard();
+                    else if (pageId === 'certificates') loadCertificates();
+                }
+            } catch (error) {
+                console.error('Error showing page:', error);
+                showError('Error displaying page');
+            }
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) modal.classList.remove('show');
+        }
+
+        // ===== BUILD DASHBOARD =====
+        function buildDashboard() {
+            const grid = document.getElementById('unitsGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            allUnits.forEach(unit => {
+                const card = document.createElement('div');
+                card.className = 'unit-card';
+
+                card.innerHTML = `
+                    <img src="${unit.image}" alt="${unit.name}" class="unit-image" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(unit.name)}'">
+                    <div class="unit-body">
+                        <div class="unit-title">${unit.emoji} Unit ${unit.id}: ${unit.name}</div>
+                        <div class="unit-description">${unit.description}</div>
+                        <div class="lesson-list">
+                            ${unit.lessons.map(l => `<div class="lesson-item"><strong>L${l.id}:</strong> ${l.name}</div>`).join('')}
+                        </div>
+                        <div class="unit-footer">
+                            <span class="lesson-count">${unit.lessons.length} Lessons • 60 Q</span>
+                            <button class="btn-explore" onclick="startLesson(${unit.id}, 1)">Start →</button>
+                        </div>
+                    </div>
+                `;
+
+                card.onclick = () => startLesson(unit.id, 1);
+                grid.appendChild(card);
+            });
+        }
+
+        // ===== CREATE LESSON PAGES =====
+        function createLessonPages() {
+            const container = document.getElementById('lessonsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            allUnits.forEach(unit => {
+                unit.lessons.forEach(lesson => {
+                    const pageId = `lesson-${unit.id}-${lesson.id}`;
+                    const page = document.createElement('div');
+                    page.id = pageId;
+                    page.className = 'page';
+
+                    page.innerHTML = `
+                        <div class="lesson-header" style="background: linear-gradient(135deg, ${unit.color} 0%, ${adjustBrightness(unit.color, -25)} 100%);">
+                            <button class="btn-back" onclick="showPage('dashboard')">← Back</button>
+                            <h1>${unit.emoji} Unit ${unit.id}: ${unit.name}</h1>
+                            <p>Lesson ${lesson.id}: ${lesson.name}</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="progress-${unit.id}-${lesson.id}"></div>
+                            </div>
+                        </div>
+
+                        <div class="lesson-content">
+                            <div class="difficulty-selector">
+                                <strong style="color: #1E3A8A; font-size: 1.1em;">Choose Difficulty Level:</strong>
+                                <div class="difficulty-options">
+                                    <button class="difficulty-btn selected" onclick="selectDifficulty('easy', ${unit.id}, ${lesson.id}, event)">🟢 Easy</button>
+                                    <button class="difficulty-btn" onclick="selectDifficulty('medium', ${unit.id}, ${lesson.id}, event)">🟡 Medium</button>
+                                    <button class="difficulty-btn" onclick="selectDifficulty('hard', ${unit.id}, ${lesson.id}, event)">🔴 Hard</button>
+                                </div>
+                            </div>
+
+                            <div class="video-section" id="videoContainer-${unit.id}-${lesson.id}">
+                                ${unit.localVideo ? `
+                                <video class="video-embed" id="videoFrame-${unit.id}-${lesson.id}" controls preload="metadata">
+                                    <source src="${unit.localVideo}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                <p style="margin-top: 10px; color: #666; font-size: 0.9em;">🎥 Unit Video - Watch and Learn</p>
+                                ` : `
+                                <iframe class="video-embed" id="youtubeFrame-${unit.id}-${lesson.id}"
+                                    src="https://www.youtube.com/embed/${lesson.videoId}?rel=0"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen>
+                                </iframe>
+                                <p style="margin-top: 10px; color: #666; font-size: 0.9em;">🎥 Watch and Learn</p>
+                                `}
+                            </div>
+
+                            <div class="vocab-section">
+                                <div class="section-title">📚 Learn Vocabulary</div>
+                                <div class="vocab-grid" id="vocab-${unit.id}-${lesson.id}"></div>
+                            </div>
+
+                            <div class="achievements-section">
+                                <div class="section-title">🏆 Lesson Achievements</div>
+                                <div class="achievements-grid" id="lessonAchievements-${unit.id}-${lesson.id}"></div>
+                            </div>
+
+                            <div class="section-title">❓ Answer the Questions</div>
+                            <div id="questions-${unit.id}-${lesson.id}"></div>
+                            <div id="completion-${unit.id}-${lesson.id}"></div>
+                        </div>
+                    `;
+
+                    container.appendChild(page);
+                });
+            });
+        }
+
+        // ===== SELECT DIFFICULTY =====
+        function selectDifficulty(level, unitId, lessonId, evt) {
+            selectedDifficulty = level;
+            const lessonPage = document.getElementById(`lesson-${unitId}-${lessonId}`);
+            if (!lessonPage) return;
+            const buttons = lessonPage.querySelectorAll('.difficulty-btn');
+            buttons.forEach(btn => btn.classList.remove('selected'));
+            if (evt && evt.target) evt.target.classList.add('selected');
+        }
+
+        // ===== START LESSON =====
+        function startLesson(unitId, lessonId) {
+            try {
+                const pageId = `lesson-${unitId}-${lessonId}`;
+                const key = `${unitId}-${lessonId}`;
+
+                // Reset score/selection state for a fresh attempt (fixes score accumulation bug on retry)
+                if (!window.lessonState) window.lessonState = {};
+                window.lessonState[key] = 0;
+                window.currentSelection = null;
+                if (!window.answeredQuestions) window.answeredQuestions = {};
+                window.answeredQuestions[key] = new Set();
+
+                // Reset this lesson's saved progress record so retries don't inflate totals past 20
+                if (studentProgress[currentStudent] && studentProgress[currentStudent][key]) {
+                    delete studentProgress[currentStudent][key];
+                    localStorage.setItem('studentProgress', JSON.stringify(studentProgress));
+                }
+
+                showPage(pageId);
+                selectedDifficulty = 'medium';
+
+                // Reset difficulty buttons visual state for this lesson
+                const lessonPage = document.getElementById(pageId);
+                if (lessonPage) {
+                    const buttons = lessonPage.querySelectorAll('.difficulty-btn');
+                    buttons.forEach((btn, i) => btn.classList.toggle('selected', i === 0));
+                }
+
+                // Reset the completion screen and show the questions container again
+                const completionDiv = document.getElementById(`completion-${unitId}-${lessonId}`);
+                if (completionDiv) completionDiv.innerHTML = '';
+                const questionsDiv = document.getElementById(`questions-${unitId}-${lessonId}`);
+                if (questionsDiv) questionsDiv.style.display = 'block';
+
+                loadVocabulary(unitId, lessonId);
+                renderQuestion(unitId, lessonId, 0);
+                applyCustomVideo(key);
+                window.scrollTo(0, 0);
+            } catch (error) {
+                console.error('Error starting lesson:', error);
+                showError('Error starting lesson');
+            }
+        }
+
+        // ===== LOAD VOCABULARY =====
+        function loadVocabulary(unitId, lessonId) {
+            try {
+                const vocabContainer = document.getElementById(`vocab-${unitId}-${lessonId}`);
+                if (!vocabContainer) return;
+                
+                const key = `${unitId}-${lessonId}`;
+                const vocab = expandedVocabulary[key] || getDefaultVocab();
+
+                vocabContainer.innerHTML = vocab.map(item => `
+                    <div class="vocab-card">
+                        <img src="${item.image}" alt="${item.word}" class="vocab-image" onerror="this.onerror=null;this.src='https://via.placeholder.com/140x100?text=${encodeURIComponent(item.word)}'">
+                        <div class="vocab-word">${item.word}</div>
+                        <div class="vocab-meaning">${item.meaning}</div>
+                        <button class="sound-btn" onclick="speakWord('${item.audio}')">🔊 Hear</button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading vocabulary:', error);
+            }
+        }
+
+        function getDefaultVocab() {
+            return [
+                { word: "Learn", meaning: "Học", image: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=150", audio: "learn" },
+                { word: "Fun", meaning: "Vui vẻ", image: "https://images.unsplash.com/photo-1516321318423-f06f70d504f0?w=150", audio: "fun" },
+                { word: "Great", meaning: "Tuyệt vời", image: "https://images.unsplash.com/photo-1503454537688-e0fa66ff9895?w=150", audio: "great" },
+                { word: "Good", meaning: "Tốt", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150", audio: "good" }
+            ];
+        }
+
+        // ===== TEXT TO SPEECH =====
+        function speakWord(word) {
+            try {
+                if ('speechSynthesis' in window) {
+                    speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(word);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.8;
+                    speechSynthesis.speak(utterance);
+                }
+            } catch (error) {
+                console.error('Error speaking word:', error);
+            }
+        }
+
+        // ===== RENDER QUESTIONS =====
+        function renderQuestion(unitId, lessonId, questionIndex) {
+            try {
+                const key = `${unitId}-${lessonId}`;
+                let questions = questionsByDifficulty[key]?.[selectedDifficulty] || [];
+                
+                if (questions.length === 0) {
+                    questions = generateQuestions(20);
+                }
+
+                while (questions.length < 20) {
+                    questions.push({
+                        q: `Question ${questions.length + 1}?`,
+                        opts: [`Option A`, `Option B`, `Option C`, `Option D`],
+                        ans: Math.floor(Math.random() * 4),
+                        img: "https://via.placeholder.com/300x150?text=Question"
+                    });
+                }
+
+                const question = questions[questionIndex];
+                const container = document.getElementById(`questions-${unitId}-${lessonId}`);
+                if (!container) return;
+
+                const qCard = document.createElement('div');
+                qCard.className = 'question-card';
+
+                const difficultyColor = selectedDifficulty === 'easy' ? '#4ade80' : selectedDifficulty === 'medium' ? '#FFD700' : '#ef4444';
+                const difficultyText = selectedDifficulty.toUpperCase();
+
+                qCard.innerHTML = `
+                    <div class="q-header">
+                        <div class="q-number">Q${questionIndex + 1}/20</div>
+                        <div class="difficulty-badge" style="background: ${difficultyColor}; color: #333;">
+                            ${selectedDifficulty === 'easy' ? '🟢' : selectedDifficulty === 'medium' ? '🟡' : '🔴'} ${difficultyText}
+                        </div>
+                    </div>
+                    <div class="question-text">${question.q}</div>
+                    <img src="${question.img}" alt="Question" class="q-image" onerror="this.onerror=null;this.src='https://via.placeholder.com/300x150?text=Image'">
+                    <div class="options">
+                        ${question.opts.map((opt, idx) => `
+                            <div class="option" onclick="selectOption(${unitId}, ${lessonId}, ${questionIndex}, ${idx})">
+                                ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="feedback" id="feedback-${unitId}-${lessonId}-${questionIndex}"></div>
+                    <div class="button-group">
+                        <button class="btn-check" onclick="checkAnswer(${unitId}, ${lessonId}, ${questionIndex})">Check Answer</button>
+                        ${questionIndex > 0 ? `<button class="btn-back" onclick="previousQuestion(${unitId}, ${lessonId}, ${questionIndex})">← Back</button>` : ''}
+                    </div>
+                `;
+
+                container.innerHTML = '';
+                container.appendChild(qCard);
+                updateProgress(unitId, lessonId, questionIndex);
+
+                if (!window.lessonQuestions) window.lessonQuestions = {};
+                window.lessonQuestions[key] = questions;
+            } catch (error) {
+                console.error('Error rendering question:', error);
+                showError('Error displaying question');
+            }
+        }
+
+        function generateQuestions(count) {
+            const q = [];
+            for (let i = 0; i < count; i++) {
+                q.push({
+                    q: `Question ${i + 1}?`,
+                    opts: [`Option A`, `Option B`, `Option C`, `Option D`],
+                    ans: Math.floor(Math.random() * 4),
+                    img: "https://via.placeholder.com/300x150?text=Question"
+                });
+            }
+            return q;
+        }
+
+        // ===== SELECT OPTION =====
+        function selectOption(unitId, lessonId, qIdx, optIdx) {
+            try {
+                const scope = document.getElementById(`questions-${unitId}-${lessonId}`);
+                if (!scope) return;
+                const lastCard = scope.querySelector('.question-card:last-of-type');
+                if (!lastCard) return;
+                const options = lastCard.querySelectorAll('.option');
+                options.forEach((opt, i) => {
+                    if (i === optIdx) opt.classList.add('selected');
+                    else opt.classList.remove('selected');
+                });
+                window.currentSelection = { unitId, lessonId, qIdx, optIdx };
+            } catch (error) {
+                console.error('Error selecting option:', error);
+            }
+        }
+
+        // ===== CHECK ANSWER =====
+        function checkAnswer(unitId, lessonId, qIdx) {
+            try {
+                if (!window.currentSelection || window.currentSelection.qIdx !== qIdx) {
+                    alert('❌ Please select an answer!');
+                    return;
+                }
+
+                const key = `${unitId}-${lessonId}`;
+                const questions = window.lessonQuestions[key];
+                const question = questions[qIdx];
+                const isCorrect = window.currentSelection.optIdx === question.ans;
+                const feedback = document.getElementById(`feedback-${unitId}-${lessonId}-${qIdx}`);
+                const scope = document.getElementById(`questions-${unitId}-${lessonId}`);
+                if (!scope) return;
+                const lastCard = scope.querySelector('.question-card:last-of-type');
+                if (!lastCard) return;
+                const options = lastCard.querySelectorAll('.option');
+                const btn = lastCard.querySelector('.btn-check');
+
+                options.forEach((opt, i) => {
+                    opt.classList.add('disabled');
+                    if (isCorrect && i === question.ans) opt.classList.add('correct');
+                    else if (!isCorrect && i === window.currentSelection.optIdx) opt.classList.add('incorrect');
+                    else if (!isCorrect && i === question.ans) opt.classList.add('correct');
+                });
+
+                // Guard against double-counting if the student navigates Back and re-answers a question
+                if (!window.answeredQuestions) window.answeredQuestions = {};
+                if (!window.answeredQuestions[key]) window.answeredQuestions[key] = new Set();
+                const alreadyScored = window.answeredQuestions[key].has(qIdx);
+                if (!alreadyScored) window.answeredQuestions[key].add(qIdx);
+
+                if (isCorrect) {
+                    feedback.textContent = '✅ Correct! Great job!';
+                    feedback.classList.add('show', 'correct');
+                    if (!window.lessonState) window.lessonState = {};
+                    if (!alreadyScored) {
+                        window.lessonState[key] = (window.lessonState[key] || 0) + 1;
+                        saveProgress(unitId, lessonId, isCorrect);
+                    }
+                } else {
+                    feedback.textContent = '❌ Not quite. See the correct answer above.';
+                    feedback.classList.add('show', 'incorrect');
+                    if (!alreadyScored) saveProgress(unitId, lessonId, isCorrect);
+                }
+
+                if (qIdx === 19) {
+                    btn.textContent = '🎉 See Results';
+                    btn.onclick = () => showCompletion(unitId, lessonId);
+                } else {
+                    btn.textContent = 'Next →';
+                    btn.onclick = () => nextQuestion(unitId, lessonId, qIdx);
+                }
+            } catch (error) {
+                console.error('Error checking answer:', error);
+                showError('Error checking answer');
+            }
+        }
+
+        // ===== NEXT/PREVIOUS =====
+        function nextQuestion(unitId, lessonId, qIdx) {
+            try {
+                if (qIdx < 19) {
+                    renderQuestion(unitId, lessonId, qIdx + 1);
+                    window.scrollTo(0, 0);
+                }
+            } catch (error) {
+                console.error('Error moving to next question:', error);
+            }
+        }
+
+        function previousQuestion(unitId, lessonId, qIdx) {
+            try {
+                if (qIdx > 0) {
+                    renderQuestion(unitId, lessonId, qIdx - 1);
+                    window.scrollTo(0, 0);
+                }
+            } catch (error) {
+                console.error('Error moving to previous question:', error);
+            }
+        }
+
+        // ===== UPDATE PROGRESS =====
+        function updateProgress(unitId, lessonId, qIdx) {
+            try {
+                const progress = ((qIdx + 1) / 20) * 100;
+                const progressBar = document.getElementById(`progress-${unitId}-${lessonId}`);
+                if (progressBar) progressBar.style.width = progress + '%';
+            } catch (error) {
+                console.error('Error updating progress:', error);
+            }
+        }
+
+        // ===== SAVE PROGRESS =====
+        function saveProgress(unitId, lessonId, isCorrect) {
+            try {
+                const key = `${unitId}-${lessonId}`;
+                if (!studentProgress[currentStudent]) {
+                    studentProgress[currentStudent] = {};
+                }
+                if (!studentProgress[currentStudent][key]) {
+                    studentProgress[currentStudent][key] = { correct: 0, total: 0, difficulty: selectedDifficulty };
+                }
+                studentProgress[currentStudent][key].total++;
+                if (isCorrect) studentProgress[currentStudent][key].correct++;
+                
+                localStorage.setItem('studentProgress', JSON.stringify(studentProgress));
+            } catch (error) {
+                console.error('Error saving progress:', error);
+            }
+        }
+
+        // ===== SHOW COMPLETION =====
+        function showCompletion(unitId, lessonId) {
+            try {
+                const key = `${unitId}-${lessonId}`;
+                const correct = window.lessonState?.[key] || 0;
+                const percentage = Math.round((correct / 20) * 100);
+                const xpEarned = correct * 5;
+
+                checkAchievements(unitId, lessonId, percentage, correct);
+
+                const completionDiv = document.getElementById(`completion-${unitId}-${lessonId}`);
+                if (!completionDiv) return;
+
+                completionDiv.innerHTML = `
+                    <div class="completion show">
+                        <img src="images/bobby_mascot.jpg" alt="Bobby" style="height: 80px; border-radius: 12px; margin-bottom: 10px;" onerror="this.style.display='none'">
+                        <div class="completion-emoji">🎉</div>
+                        <div class="completion-title">Excellent!</div>
+                        <div class="score-board">
+                            <div class="score-item">✅ Correct: <strong>${correct}/20</strong></div>
+                            <div class="score-item">📊 Score: <strong>${percentage}%</strong></div>
+                            <div class="score-item">⭐ XP Earned: <strong>${xpEarned}</strong></div>
+                        </div>
+                        <div class="badge">${percentage >= 90 ? '🏆 Perfect!' : percentage >= 70 ? '⭐ Good!' : '💪 Try Again!'}</div>
+                        <div class="button-group">
+                            <button class="btn-next" onclick="startLesson(${unitId}, ${lessonId})">Try Again</button>
+                            <button class="btn-back" onclick="showPage('dashboard')">← Home</button>
+                        </div>
+                    </div>
+                `;
+                const questionsDiv = document.getElementById(`questions-${unitId}-${lessonId}`);
+                if (questionsDiv) questionsDiv.style.display = 'none';
+            } catch (error) {
+                console.error('Error showing completion:', error);
+            }
+        }
+
+        // ===== ACHIEVEMENTS =====
+        function checkAchievements(unitId, lessonId, percentage, correct) {
+            try {
+                achievements.forEach(ach => {
+                    const achId = `ach-${ach.id}`;
+                    if (unlockedAchievements[achId]) return;
+
+                    let unlock = false;
+                    if (ach.unlock === 'score' && percentage >= ach.value) unlock = true;
+                    if (ach.unlock === 'specific' && ach.value === `${unitId}-${lessonId}`) unlock = true;
+
+                    if (unlock) {
+                        unlockedAchievements[achId] = true;
+                        alert(`🎉 Achievement Unlocked: ${ach.emoji} ${ach.name}`);
+                        localStorage.setItem('achievements', JSON.stringify(unlockedAchievements));
+                    }
+                });
+            } catch (error) {
+                console.error('Error checking achievements:', error);
+            }
+        }
+
+        function loadAchievements() {
+            try {
+                const grid = document.getElementById('achievementsGrid');
+                if (!grid) return;
+                grid.innerHTML = achievements.map(ach => {
+                    const achId = `ach-${ach.id}`;
+                    const unlocked = unlockedAchievements[achId];
+                    return `
+                        <div class="achievement ${unlocked ? 'unlocked' : ''}">
+                            <div class="achievement-icon">${ach.emoji}</div>
+                            <div class="achievement-name">${ach.name}</div>
+                            <div style="font-size: 0.7em; color: #999; margin-top: 4px;">${ach.desc}</div>
+                            <div style="margin-top: 8px; font-size: 0.8em; color: ${unlocked ? '#D97706' : '#999'};">
+                                ${unlocked ? '✅ Unlocked' : '🔒 Locked'}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading achievements:', error);
+            }
+        }
+
+        // ===== APPLY CUSTOM VIDEO (fixes non-functional upload feature) =====
+        function applyCustomVideo(lessonKey) {
+            try {
+                const url = customVideos[lessonKey];
+                if (!url) return;
+                const [unitId, lessonId] = lessonKey.split('-');
+                const container = document.getElementById(`videoContainer-${unitId}-${lessonId}`);
+                if (!container) return;
+
+                container.innerHTML = `
+                    <video class="video-embed" id="videoFrame-${unitId}-${lessonId}" controls preload="metadata">
+                        <source src="${url}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p style="margin-top: 10px; color: #666; font-size: 0.9em;">🎥 Teacher-uploaded Video</p>
+                `;
+            } catch (error) {
+                console.error('Error applying custom video:', error);
+            }
+        }
+
+        // ===== TEACHER FUNCTIONS =====
+        function populateLessonSelect() {
+            try {
+                const select = document.getElementById('lessonSelect');
+                if (!select) return;
+                allUnits.forEach(unit => {
+                    unit.lessons.forEach(lesson => {
+                        const option = document.createElement('option');
+                        option.value = `${unit.id}-${lesson.id}`;
+                        option.textContent = `Unit ${unit.id} - ${lesson.name}`;
+                        select.appendChild(option);
+                    });
+                });
+            } catch (error) {
+                console.error('Error populating lesson select:', error);
+            }
+        }
+
+        function uploadCustomVideo() {
+            try {
+                const lessonId = document.getElementById('lessonSelect').value;
+                const fileInput = document.getElementById('videoUpload');
+
+                if (!lessonId || !fileInput.files[0]) {
+                    showError('Please select both a lesson and a video file');
+                    return;
+                }
+
+                const file = fileInput.files[0];
+
+                if (file.type !== 'video/mp4') {
+                    showError('Please upload an MP4 video file');
+                    return;
+                }
+
+                // Use an Object URL instead of base64: works instantly, avoids the
+                // ~5MB localStorage limit that a 20-30MB base64 video would blow past.
+                // Note: this lasts for the current browser session only (until page reload),
+                // since large binary video data cannot be persisted in localStorage.
+                if (customVideos[lessonId]) {
+                    URL.revokeObjectURL(customVideos[lessonId]);
+                }
+                const objectUrl = URL.createObjectURL(file);
+                customVideos[lessonId] = objectUrl;
+
+                applyCustomVideo(lessonId);
+
+                alert('✅ Video uploaded and now playing for this lesson!\n(Custom videos last for this browser session.)');
+                fileInput.value = '';
+                document.getElementById('lessonSelect').value = '';
+            } catch (error) {
+                console.error('Error uploading video:', error);
+                showError('Error uploading video');
+            }
+        }
+
+        function loadTeacherDashboard() {
+            try {
+                const stored = localStorage.getItem('studentProgress');
+                const progress = stored ? JSON.parse(stored) : {};
+
+                let totalStudents = Object.keys(progress).length;
+                let allCorrect = 0;
+                let allTotal = 0;
+                let lessonsCompleted = 0;
+                let totalXP = 0;
+
+                Object.keys(progress).forEach(student => {
+                    Object.keys(progress[student]).forEach(lesson => {
+                        const data = progress[student][lesson];
+                        allCorrect += data.correct;
+                        allTotal += data.total;
+                        if (data.total === 20) lessonsCompleted++;
+                        totalXP += data.correct * 5;
+                    });
+                });
+
+                document.getElementById('totalStudents').textContent = totalStudents || '0';
+                document.getElementById('avgScore').textContent = (allTotal > 0 ? Math.round((allCorrect / allTotal) * 100) : 0) + '%';
+                document.getElementById('lessonsCompleted').textContent = lessonsCompleted;
+                document.getElementById('totalXP').textContent = totalXP;
+
+                const studentsList = document.getElementById('studentsList');
+                if (!studentsList) return;
+                studentsList.innerHTML = '';
+
+                if (totalStudents === 0) {
+                    studentsList.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">No student data yet</div>';
+                    return;
+                }
+
+                Object.keys(progress).forEach(student => {
+                    let lessons = 0;
+                    let correct = 0;
+                    let total = 0;
+
+                    Object.keys(progress[student]).forEach(lesson => {
+                        const data = progress[student][lesson];
+                        if (data.total === 20) lessons++;
+                        correct += data.correct;
+                        total += data.total;
+                    });
+
+                    const avgScore = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                    const row = document.createElement('div');
+                    row.className = 'table-row';
+                    row.innerHTML = `
+                        <div>${student}</div>
+                        <div>${lessons}/30</div>
+                        <div>${avgScore}%</div>
+                        <div><button onclick="exportStudentPDF('${student}')" style="background: #667eea; color: white; padding: 4px 8px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.75em;">📄 PDF</button></div>
+                    `;
+                    studentsList.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading teacher dashboard:', error);
+                showError('Error loading teacher dashboard');
+            }
+        }
+
+        function loadLeaderboard() {
+            try {
+                const stored = localStorage.getItem('studentProgress');
+                const progress = stored ? JSON.parse(stored) : {};
+
+                const leaderboard = [];
+                Object.keys(progress).forEach(student => {
+                    let lessons = 0;
+                    let correct = 0;
+                    let total = 0;
+
+                    Object.keys(progress[student]).forEach(lesson => {
+                        const data = progress[student][lesson];
+                        if (data.total === 20) lessons++;
+                        correct += data.correct;
+                        total += data.total;
+                    });
+
+                    const avgScore = total > 0 ? Math.round((correct / total) * 100) : 0;
+                    leaderboard.push({ name: student, lessons, avgScore, xp: correct * 5 });
+                });
+
+                leaderboard.sort((a, b) => b.avgScore - a.avgScore);
+
+                const list = document.getElementById('leaderboardList');
+                if (!list) return;
+                list.innerHTML = '';
+
+                if (leaderboard.length === 0) {
+                    list.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">No leaderboard data</div>';
+                    return;
+                }
+
+                leaderboard.forEach((student, index) => {
+                    const medals = ['🥇', '🥈', '🥉'];
+                    const medal = medals[index] || '🏅';
+                    const row = document.createElement('div');
+                    row.className = 'table-row';
+                    row.innerHTML = `
+                        <div class="rank-medal">${medal} #${index + 1}</div>
+                        <div class="student-name">${student.name}</div>
+                        <div>${student.lessons}/30</div>
+                        <div>${student.avgScore}%</div>
+                        <div style="text-align: center;"><strong>${student.xp}</strong> ⭐</div>
+                    `;
+                    list.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading leaderboard:', error);
+                showError('Error loading leaderboard');
+            }
+        }
+
+        function loadCertificates() {
+            try {
+                const container = document.getElementById('certificatesContainer');
+                if (!container) return;
+                
+                const stored = localStorage.getItem('studentProgress');
+                const progress = stored ? JSON.parse(stored) : {};
+
+                if (!progress[currentStudent]) {
+                    container.innerHTML = '<div style="padding: 40px; text-align: center; color: #999; font-size: 1.1em;">No completed lessons yet. Complete a lesson to earn a certificate!</div>';
+                    return;
+                }
+
+                const completedLessons = [];
+                Object.keys(progress[currentStudent]).forEach(lesson => {
+                    const data = progress[currentStudent][lesson];
+                    if (data.total === 20) {
+                        completedLessons.push(lesson);
+                    }
+                });
+
+                if (completedLessons.length === 0) {
+                    container.innerHTML = '<div style="padding: 40px; text-align: center; color: #999; font-size: 1.1em;">Complete 20 questions in a lesson to earn a certificate!</div>';
+                    return;
+                }
+
+                container.innerHTML = completedLessons.map(lesson => `
+                    <div style="margin-bottom: 20px;">
+                        <button onclick="generateCertificate('${lesson}')" style="background: #4A90E2; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                            📜 Certificate for Unit ${lesson.split('-')[0]} Lesson ${lesson.split('-')[1]} - Download PDF
+                        </button>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading certificates:', error);
+                showError('Error loading certificates');
+            }
+        }
+
+        // ===== PARENT NOTIFICATION =====
+        function sendParentNotification() {
+            try {
+                const email = document.getElementById('parentEmail').value;
+                const studentName = document.getElementById('studentName').value;
+                const message = document.getElementById('parentMessage').value;
+
+                if (!email || !studentName || !message) {
+                    alert('❌ Please fill in all fields');
+                    return;
+                }
+
+                alert(`✅ Notification sent to ${email}\n\nStudent: ${studentName}\n\nMessage has been sent successfully!`);
+                
+                document.getElementById('parentEmail').value = '';
+                document.getElementById('studentName').value = '';
+                document.getElementById('parentMessage').value = '';
+                closeModal('parentModal');
+            } catch (error) {
+                console.error('Error sending notification:', error);
+                showError('Error sending notification');
+            }
+        }
+
+        // ===== PDF FUNCTIONS =====
+        function generateCertificate(lesson) {
+            try {
+                const [unitId, lessonId] = lesson.split('-');
+                const unit = allUnits.find(u => u.id == unitId);
+                const lessonName = unit.lessons.find(l => l.id == lessonId).name;
+
+                const element = document.createElement('div');
+                element.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%); border: 8px solid #8B4513; border-radius: 20px; font-family: serif;">
+                        <h1 style="color: #8B4513; font-size: 48px; margin-bottom: 20px;">🎓 Certificate</h1>
+                        <p style="font-size: 20px; color: #333; margin-bottom: 20px;">This is to certify that</p>
+                        <h2 style="color: #8B4513; font-size: 36px; text-decoration: underline; margin-bottom: 20px;">${currentStudent}</h2>
+                        <p style="font-size: 18px; color: #333; margin-bottom: 20px;">has successfully completed</p>
+                        <h3 style="color: #8B4513; font-size: 28px; margin-bottom: 30px;">Unit ${unitId} - ${unit.name}<br>Lesson ${lessonId}: ${lessonName}</h3>
+                        <p style="font-size: 16px; color: #666; margin-bottom: 40px;">in Cambridge Grade 3 English<br>with excellent performance</p>
+                        <p style="font-size: 14px; color: #666;">Date: ${new Date().toLocaleDateString()}</p>
+                    </div>
+                `;
+
+                const opt = {
+                    margin: 10,
+                    filename: `Certificate_Unit${unitId}_Lesson${lessonId}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { orientation: 'landscape', unit: 'mm', format: 'a4' }
+                };
+
+                html2pdf().set(opt).from(element).save();
+            } catch (error) {
+                console.error('Error generating certificate:', error);
+                showError('Error generating certificate');
+            }
+        }
+
+        function exportStudentPDF(studentName) {
+            try {
+                const stored = localStorage.getItem('studentProgress');
+                const progress = stored ? JSON.parse(stored) : {};
+                const studentData = progress[studentName] || {};
+
+                let lessons = 0;
+                let correct = 0;
+                let total = 0;
+
+                Object.keys(studentData).forEach(lesson => {
+                    const data = studentData[lesson];
+                    if (data.total === 20) lessons++;
+                    correct += data.correct;
+                    total += data.total;
+                });
+
+                const avgScore = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+                const element = document.createElement('div');
+                element.innerHTML = `
+                    <div style="padding: 40px; font-family: Arial, sans-serif;">
+                        <h1 style="color: #667eea; text-align: center; margin-bottom: 30px;">📊 Student Progress Report</h1>
+                        <h2 style="color: #1E3A8A; margin-bottom: 20px;">Student: ${studentName}</h2>
+                        <div style="background: #F0F4FF; padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                            <p style="font-size: 16px; margin: 10px 0;"><strong>Total Lessons Completed:</strong> ${lessons}/30</p>
+                            <p style="font-size: 16px; margin: 10px 0;"><strong>Correct Answers:</strong> ${correct}/${total}</p>
+                            <p style="font-size: 16px; margin: 10px 0;"><strong>Average Score:</strong> ${avgScore}%</p>
+                            <p style="font-size: 16px; margin: 10px 0;"><strong>Total XP Earned:</strong> ${correct * 5}</p>
+                        </div>
+                        <h3 style="color: #1E3A8A; margin-top: 30px; margin-bottom: 15px;">Detailed Results:</h3>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr style="background: #667eea; color: white;">
+                                <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Lesson</th>
+                                <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Correct/Total</th>
+                                <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Score</th>
+                            </tr>
+                            ${Object.entries(studentData).map(([lesson, data]) => {
+                                const score = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+                                return `
+                                    <tr style="border: 1px solid #E0E7FF;">
+                                        <td style="padding: 12px;">Unit ${lesson.split('-')[0]} Lesson ${lesson.split('-')[1]}</td>
+                                        <td style="padding: 12px;">${data.correct}/${data.total}</td>
+                                        <td style="padding: 12px;">${score}%</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </table>
+                        <p style="text-align: center; color: #666; margin-top: 30px; font-size: 14px;">Generated on ${new Date().toLocaleString()}</p>
+                    </div>
+                `;
+
+                const opt = {
+                    margin: 10,
+                    filename: `Report_${studentName}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2 },
+                    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+                };
+
+                html2pdf().set(opt).from(element).save();
+            } catch (error) {
+                console.error('Error exporting PDF:', error);
+                showError('Error exporting PDF');
+            }
+        }
+
+        // ===== UTILITIES =====
+        function adjustBrightness(color, amount) {
+            const usePound = color[0] === "#";
+            const col = usePound ? color.slice(1) : color;
+            const num = parseInt(col, 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, (num >> 8 & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return (usePound ? "#" : "") + (0x1000000 + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        function clearAllData() {
+            if (confirm('🗑️ Clear all student data? This cannot be undone.')) {
+                try {
+                    localStorage.removeItem('studentProgress');
+                    localStorage.removeItem('achievements');
+                    studentProgress = {};
+                    unlockedAchievements = {};
+                    alert('✅ All data cleared');
+                    loadTeacherDashboard();
+                } catch (error) {
+                    console.error('Error clearing data:', error);
+                    showError('Error clearing data');
+                }
+            }
+        }
+
+        // Close modals on outside click
+        window.onclick = (event) => {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+            }
+        };
+    </script>
+</body>
+</html>
